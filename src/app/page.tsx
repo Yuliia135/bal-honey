@@ -12,9 +12,9 @@ export default async function Home() {
         <div className="pollen" id="pollen" aria-hidden="true"></div>
       
         <header>
-          <span className="logo">BAL</span>
-          <nav className="pill" aria-label="Main"><a href="#" aria-current="page">Our honey</a><a href="#">The hives</a><a href="#">Recipes</a><a href="#">Contact</a></nav>
-          <div className="right"><span className="lang"><b>EN</b> / TR / UK</span><a className="shop" href="#">Shop honey</a></div>
+          <a className="logo" href="#top" aria-label="Bal, back to the top">BAL</a>
+          <nav className="pill" aria-label="Main"><a href="#honeys">Our honey</a><a href="#s2">The hives</a><a href="#recipes">Recipes</a><a href="#foot">Contact</a></nav>
+          <div className="right"><span className="lang"><b>EN</b> / TR / UK</span><a className="shop" href="#tray">Shop honey</a></div>
         </header>
       
         <div className="copy">
@@ -49,7 +49,7 @@ export default async function Home() {
       </section>
       
       
-      <section className="sec ramp">
+      <section className="sec ramp" id="honeys">
         <div className="two">
           <div>
             <p className="kick"><span>03</span><i></i><span>SIX HONEYS</span></p>
@@ -100,7 +100,7 @@ export default async function Home() {
       </section>
       
       
-      <section className="sec recipes">
+      <section className="sec recipes" id="recipes">
         <p className="kick"><span>06</span><i></i><span>ON YOUR TABLE</span></p>
         <h2>A spoon of it.</h2>
         <div className="rgrid">
@@ -115,7 +115,7 @@ export default async function Home() {
         <canvas className="combbg" id="combbg" aria-hidden="true"></canvas><canvas className="combbg" id="combtop" aria-hidden="true"></canvas>
         <div className="fgrid">
           <div><h2>A letter each harvest.</h2><form id="nl"><label htmlFor="em" style={{position:'absolute',left:'-9999px'}}>Email</label><input id="em" type="email" placeholder="Your email" required /><button className="shop" type="submit" style={{background:'#E9A92E',color:'#3B2210',border:'0',font:'500 16px Jost',cursor:'pointer'}}>Subscribe</button></form><p id="nlmsg" style={{margin:'12px 0 0',fontWeight:'300'}}></p></div>
-          <ul><li>Our honey</li><li>Tasting trays</li><li>Recipes</li><li>The hives</li></ul>
+          <ul><li><a href="#honeys">Our honey</a></li><li><a href="#tray">Tasting trays</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#s2">The hives</a></li></ul>
           <ul><li>Delivery</li><li>FAQ</li><li>Contact</li><li>Instagram</li></ul>
         </div>
         <p className="word" aria-hidden="true">Bal</p>

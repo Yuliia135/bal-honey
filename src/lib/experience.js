@@ -48,6 +48,16 @@ const HOLD=.4,TR=1,T_FILM=3*(HOLD+TR),FILM_LEN=2;
 let PV=0;
 const filmEnd=()=>SCENES?story.offsetTop+story.offsetHeight-innerHeight:document.getElementById('film').offsetTop+document.getElementById('film').offsetHeight-innerHeight;
 if(SCENES)document.documentElement.classList.add('scenes');
+
+/* In-page links. Chapters inside the pinned story live at scroll positions, not at their own offsets. */
+const chapterOf={top:0,s2:1,honeys:2,film:3};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id)return;
+ let y=null;
+ if(id in chapterOf&&(SCENES||id==='top')){y=id==='top'?0:story.offsetTop+(chapterOf[id]*(HOLD+TR)+(chapterOf[id]?.05:0))*innerHeight}
+ else{const el=document.getElementById(id);if(el)y=el.getBoundingClientRect().top+scrollY}
+ if(y===null)return;e.preventDefault();scrollTo({top:y,behavior:reduce?'auto':'smooth'});history.replaceState(null,'','#'+id);
+});
 const bee=document.getElementById('bee'),bsh=document.getElementById('bsh');
 var A,B,HV,end,fw,fh,ld;
 const pos=el=>{const r=el.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};
