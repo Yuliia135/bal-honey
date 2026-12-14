@@ -205,3 +205,5 @@ footer.f{background:#2A1609;color:#FBF3E2;padding:150px 6vw 40px;margin-top:-1px
 @media(max-width:860px){.fgrid{grid-template-columns:1fr}}
 
 .cartmsg{margin:12px 0 0;font-weight:300;min-height:1.2em}
+.demonote{margin:10px 0 0;font:300 13px/1.5 Jost,sans-serif;color:#E8D3AE}
+.demonote b{font-weight:500;color:#F4C35A}

@@ -92,6 +92,9 @@ export default async function Home() {
           <div className="sum"><span>Total</span><span id="sum"></span></div>
           <button className="shop" id="add" type="button">Check out tray</button>
           <p id="cartmsg" className="cartmsg" role="status"></p>
+          {live && (
+            <p className="demonote">Demo store: enter the password <b>{process.env.SHOPIFY_DEMO_PASSWORD ?? 'bal'}</b> on the Shopify page. Payments are test-only, no real orders.</p>
+          )}
         </aside>
       </section>
       
