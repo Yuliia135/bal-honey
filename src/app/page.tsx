@@ -5,7 +5,9 @@ export default async function Home() {
   const { honeys, live } = await getHoneys();
   return (
     <>
-      <section className="hero" aria-label="Bal, Turkish honey">
+      <div className="story" id="story"><div className="stagebox" id="stagebox">
+<div className="prog" id="prog" aria-label="Chapter 1 of 7"><span className="n">01</span><span>/ 07</span><i className="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<section className="hero" aria-label="Bal, Turkish honey">
         <div className="veil" aria-hidden="true"></div><div className="fade" aria-hidden="true"></div>
         <div className="pollen" id="pollen" aria-hidden="true"></div>
       
@@ -14,8 +16,6 @@ export default async function Home() {
           <nav className="pill" aria-label="Main"><a href="#" aria-current="page">Our honey</a><a href="#">The hives</a><a href="#">Recipes</a><a href="#">Contact</a></nav>
           <div className="right"><span className="lang"><b>EN</b> / TR / UK</span><a className="shop" href="#">Shop honey</a></div>
         </header>
-      
-        <div className="prog" aria-label="Chapter 1 of 7"><span className="n">01</span><span>/ 07</span><i className="on"></i><i></i><i></i><i></i><i></i><i></i></div>
       
         <div className="copy">
           <small>RAW HONEY FROM THE TURKISH HILLS</small>
@@ -75,6 +75,7 @@ export default async function Home() {
         </div>
         <div className="honeyedge" aria-hidden="true"><canvas id="hcv"></canvas></div>
       </section>
+</div></div>
       
       
       <section className="sec tray" id="tray">

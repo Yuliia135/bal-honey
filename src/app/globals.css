@@ -207,3 +207,34 @@ footer.f{background:#2A1609;color:#FBF3E2;padding:150px 6vw 40px;margin-top:-1px
 .cartmsg{margin:12px 0 0;font-weight:300;min-height:1.2em}
 .demonote{margin:10px 0 0;font:300 13px/1.5 Jost,sans-serif;color:#E8D3AE}
 .demonote b{font-weight:500;color:#F4C35A}
+
+/* ---------- Story mode: chapters 01-04 play as one pinned screen (desktop, motion allowed) ---------- */
+.story{position:relative}
+.stagebox>.prog{display:none}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+  .story{height:720vh;overflow-x:clip}
+  .stagebox{position:sticky;top:0;height:100vh}
+  .stagebox>.prog{display:flex;position:absolute;z-index:6;left:48px;top:30%;transition:opacity .4s}
+  .stagebox>.prog.dark .n{color:#FFF1D8}.stagebox>.prog.dark{color:#FFF1D899}
+  .stagebox>.prog.dark i{background:#FFF1D833}.stagebox>.prog.dark i.on{background:#FFF1D8}
+  .stagebox>.prog i{transition:height .4s,background .4s}
+  .story .hero,.story>.stagebox>.sec{position:absolute;inset:0;height:100vh;min-height:0;margin:0;box-sizing:border-box;will-change:transform}
+  .story .hero{z-index:1}.story .s2{z-index:2}.story .ramp{z-index:3}.story .film{z-index:4}
+  .story .s2,.story .ramp,.story .film{visibility:hidden}
+  .story .s2{padding:0 6vw 0 calc(6vw + 60px);align-content:center}
+  .story .s2 .comb{width:min(100%,62vh*1.52)}
+  .story .ramp{padding:max(56px,7vh) 6vw 4vh calc(6vw + 60px);display:flex;flex-direction:column;justify-content:center}
+  .story .ramp .two{gap:4vw}
+  .story .ramp .bigjar{margin-top:0;width:min(100%,36vh)}
+  .story .jars{margin-top:3vh;gap:2.4vw;padding:0 3vw}
+  .story .jar .jarpic{width:auto;max-width:100%;height:15vh;margin:0 auto;object-fit:contain}
+  .story .jar b{margin-top:10px}
+  .story .scale{margin-top:2vh}
+  .story .sec.film{height:100vh;overflow:visible}
+  .story .sec.film::before{display:none}
+  .story .stage4{position:absolute;inset:0;height:100vh}
+  .story .shade::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
+  .story .hero::after,.story .s2::after,.story .ramp::after{content:"";position:absolute;inset:0;background:#7A4A1C;opacity:var(--dim,0);pointer-events:none;z-index:9}
+  .story .ramp::after{z-index:9}
+  html.scenes .fly,html.scenes .drip,html.scenes .bsh{position:fixed}
+}
