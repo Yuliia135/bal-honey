@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bal - raw Turkish honey
 
-## Getting Started
+A portfolio concept for a headless Shopify store: a scroll story with a flying bee, a honey dipper you can stir and lift, a scroll-scrubbed video, a "tasting tray" set builder and a honeycomb footer.
 
-First, run the development server:
+Built with Next.js (App Router), TypeScript and the Shopify Storefront API. Products, prices and checkout come from a Shopify development store; if the store is not configured, the site falls back to local sample data so it always renders.
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in your own store values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Name | What it is |
+| --- | --- |
+| `SHOPIFY_STORE_DOMAIN` | `your-store.myshopify.com` |
+| `SHOPIFY_STOREFRONT_PUBLIC_TOKEN` | Storefront API public token (Headless channel) |
+| `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` | Storefront API private token, server only |
+| `SHOPIFY_API_VERSION` | Optional, defaults to `2025-10` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Tokens are read only on the server (`src/lib/shopify.ts`). Never commit real values.
 
-## Learn More
+## How checkout works
 
-To learn more about Next.js, take a look at the following resources:
+The tray builder sends the chosen product handles to a server action (`src/app/actions.ts`), which creates a Shopify cart and redirects to Shopify's hosted checkout. The store is a development store, so only test payments are possible.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Product handles expected in Shopify: `orange-blossom-honey`, `thyme-honey`, `wildflower-honey`, `anzer-honey`, `pine-honey`, `chestnut-honey`. The product's Vendor field is shown as its region.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Concept and code by Yuliia Khalakhan.
