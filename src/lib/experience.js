@@ -49,6 +49,19 @@ let PV=0;
 const filmEnd=()=>SCENES?story.offsetTop+story.offsetHeight-innerHeight:document.getElementById('film').offsetTop+document.getElementById('film').offsetHeight-innerHeight;
 if(SCENES)document.documentElement.classList.add('scenes');
 
+
+/* Keep the menu visible and mark where the reader is. */
+{const bar=document.getElementById('top-bar'),links=[...bar.querySelectorAll('.pill a')];
+ const pick=()=>{let cur='honeys',dark=false;const mid=innerHeight*.45;
+  const at=id=>{const r=document.getElementById(id).getBoundingClientRect();return r.top<=mid&&r.bottom>mid};
+  if(SCENES&&scrollY<story.offsetTop+story.offsetHeight-innerHeight*.5){const P=(scrollY-story.offsetTop)/innerHeight;
+   const ch=P<HOLD+TR*.5?0:P<2*(HOLD+TR)-TR*.5?1:P<3*(HOLD+TR)-TR*.5?2:3;cur=ch===1?'s2':'honeys';dark=ch===3}
+  else{if(at('s2'))cur='s2';if(at('recipes'))cur='recipes';if(at('foot'))cur='foot';
+   const top=r=>document.getElementById(r).getBoundingClientRect();
+   const fr=top('film'),fo=top('foot');dark=(fr.top<60&&fr.bottom>60)||fo.top<-170}
+  links.forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  bar.classList.toggle('dark',dark)};
+ addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick()}
 /* In-page links. Chapters inside the pinned story live at scroll positions, not at their own offsets. */
 const chapterOf={top:0,s2:1,honeys:2,film:3};
 document.addEventListener('click',e=>{
@@ -190,8 +203,11 @@ const dripT=now=>{requestAnimationFrame(dripT);if(!tinted||!HW)return;const r=hc
  hx.globalCompositeOperation='destination-out';const fg=hx.createLinearGradient(0,0,0,HH*EXT*.095);fg.addColorStop(0,'#000');fg.addColorStop(1,'rgba(0,0,0,0)');hx.fillStyle=fg;hx.fillRect(0,0,HW,HH*EXT*.095);hx.globalCompositeOperation='source-over'};
 requestAnimationFrame(dripT);
 pour.addEventListener('loadedmetadata',()=>{pour.pause();pour.currentTime=0});
-(async()=>{const src=pour.getAttribute('src');try{const r=await fetch(src);if(r.ok){const bl=await r.blob();pour.src=URL.createObjectURL(bl)}}catch(e){}
- pour.load();try{await pour.play();pour.pause()}catch(e){}})();requestAnimationFrame(scrub);
+let vidStarted=false;const loadVid=async()=>{if(vidStarted)return;vidStarted=true;removeEventListener('scroll',vidNear);const src=pour.getAttribute('src');try{const r=await fetch(src);if(r.ok){const bl=await r.blob();pour.src=URL.createObjectURL(bl)}}catch(e){}
+ pour.load();try{await pour.play();pour.pause()}catch(e){}};
+/* The film is 1.7 MB: fetch it once the reader starts scrolling, or a few seconds after load. */
+const vidNear=()=>{if(scrollY>innerHeight*.6)loadVid()};
+addEventListener('scroll',vidNear,{passive:true});setTimeout(loadVid,4000);vidNear();requestAnimationFrame(scrub);
 
 const dps=[bj.querySelector('.under .dp'),bj.querySelector('.over .dp')],dwU=bj.querySelector('.under'),dwO=bj.querySelector('.over'),stirEl=null;
 let bxS=null,thS=0,lastTh=0,spd=0,userOff=0,dragA=null,lift=0,liftT=0,dY0=0,dL0=0,tOut=0,dropT=0;const drops=[];const sp=document.getElementById('sp'),sh=document.getElementById('sh'),sr=[document.getElementById('sr1'),document.getElementById('sr2')],sdrops=document.getElementById('sdrops'),spool=document.getElementById('spool');

@@ -3,19 +3,35 @@ import Experience from '@/components/Experience';
 
 export default async function Home() {
   const { honeys, live } = await getHoneys();
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Bal raw Turkish honeys',
+    itemListElement: honeys.map((h, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Product',
+        name: `${h.name} honey`,
+        image: `https://bal-honey-two.vercel.app${h.image}`,
+        description: `Raw ${h.name.toLowerCase()} honey from ${h.origin}, Turkey.`,
+        offers: { '@type': 'Offer', price: h.price.toFixed(2), priceCurrency: h.currency, availability: 'https://schema.org/InStock' },
+      },
+    })),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <header id="top-bar">
+          <a className="logo" href="#top" aria-label="Bal, back to the top">BAL</a>
+          <nav className="pill" aria-label="Main"><a href="#honeys" aria-current="page">Our honey</a><a href="#s2">The hives</a><a href="#recipes">Recipes</a><a href="#foot">Contact</a></nav>
+          <div className="right"><span className="lang"><b>EN</b> / TR / UK</span><a className="shop" href="#tray">Shop honey</a></div>
+        </header>
       <div className="story" id="story"><div className="stagebox" id="stagebox">
 <div className="prog" id="prog" aria-label="Chapter 1 of 7"><span className="n">01</span><span>/ 07</span><i className="on"></i><i></i><i></i><i></i><i></i><i></i></div>
 <section className="hero" aria-label="Bal, Turkish honey">
         <div className="veil" aria-hidden="true"></div><div className="fade" aria-hidden="true"></div>
         <div className="pollen" id="pollen" aria-hidden="true"></div>
-      
-        <header>
-          <a className="logo" href="#top" aria-label="Bal, back to the top">BAL</a>
-          <nav className="pill" aria-label="Main"><a href="#honeys">Our honey</a><a href="#s2">The hives</a><a href="#recipes">Recipes</a><a href="#foot">Contact</a></nav>
-          <div className="right"><span className="lang"><b>EN</b> / TR / UK</span><a className="shop" href="#tray">Shop honey</a></div>
-        </header>
       
         <div className="copy">
           <small>RAW HONEY FROM THE TURKISH HILLS</small>
@@ -45,7 +61,7 @@ export default async function Home() {
           <p className="lead">A bee visits about a hundred flowers on one trip. It takes a whole hive a season to fill this comb, cell by cell.</p>
           <p style={{marginTop:'34px'}}><a className="shop" href="#tray">Taste the season</a></p>
         </div>
-        <div className="comb" id="landing"><img src="/img/comb-nodrop.png" alt="A piece of glossy honeycomb dripping honey" width="1000" height="660" /></div>
+        <div className="comb" id="landing"><img src="/img/comb-nodrop.webp" alt="A piece of glossy honeycomb dripping honey" width="1000" height="558" /></div>
       </section>
       
       
@@ -56,7 +72,7 @@ export default async function Home() {
             <h2>From pale gold<br />to almost black.</h2>
             <p className="lead">Colour tells you the taste. The lighter, the more floral. The darker, the deeper and more bitter.</p>
           </div>
-          <div className="bigjar" id="bigjar"><img className="jarimg" src="/img/jar-empty.png" alt="A glass jar of honey with a wooden dipper" width="800" height="837" /><div className="dwrap under"><div className="body"><img className="dp" src="/img/dipper-amber.webp" alt="" /></div></div><svg className="strand" id="strand" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#9A3A05" /><stop offset=".22" stopColor="#D2620A" /><stop offset=".45" stopColor="#F7900C" /><stop offset=".6" stopColor="#E5740A" /><stop offset="1" stopColor="#8A3204" /></linearGradient><radialGradient id="mg" cx=".45" cy=".35" r=".6"><stop offset="0" stopColor="#FFB13A" /><stop offset=".35" stopColor="#F0800A" /><stop offset=".8" stopColor="#C95A08" stopOpacity=".85" /><stop offset="1" stopColor="#B84E06" stopOpacity="0" /></radialGradient></defs><ellipse id="sr1" fill="none" stroke="#FFB54A" opacity="0" /><ellipse id="sr2" fill="none" stroke="#FFB54A" opacity="0" /><ellipse id="spool" fill="url(#mg)" opacity="0" /><path id="sp" fill="url(#sg)" opacity=".96" /><path id="sh" fill="none" stroke="#FFD58A" strokeLinecap="round" opacity="0" /><g id="sdrops"></g></svg><div className="dwrap over"><img className="dp" src="/img/dipper-amber.webp" alt="" /></div><span className="rip r1"></span><span className="rip r2"></span><span className="rip r3"></span></div>
+          <div className="bigjar" id="bigjar"><img className="jarimg" src="/img/jar-empty.webp" alt="A glass jar of honey with a wooden dipper" width="800" height="837" /><div className="dwrap under"><div className="body"><img className="dp" src="/img/dipper-amber.webp" alt="" /></div></div><svg className="strand" id="strand" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#9A3A05" /><stop offset=".22" stopColor="#D2620A" /><stop offset=".45" stopColor="#F7900C" /><stop offset=".6" stopColor="#E5740A" /><stop offset="1" stopColor="#8A3204" /></linearGradient><radialGradient id="mg" cx=".45" cy=".35" r=".6"><stop offset="0" stopColor="#FFB13A" /><stop offset=".35" stopColor="#F0800A" /><stop offset=".8" stopColor="#C95A08" stopOpacity=".85" /><stop offset="1" stopColor="#B84E06" stopOpacity="0" /></radialGradient></defs><ellipse id="sr1" fill="none" stroke="#FFB54A" opacity="0" /><ellipse id="sr2" fill="none" stroke="#FFB54A" opacity="0" /><ellipse id="spool" fill="url(#mg)" opacity="0" /><path id="sp" fill="url(#sg)" opacity=".96" /><path id="sh" fill="none" stroke="#FFD58A" strokeLinecap="round" opacity="0" /><g id="sdrops"></g></svg><div className="dwrap over"><img className="dp" src="/img/dipper-amber.webp" alt="" /></div><span className="rip r1"></span><span className="rip r2"></span><span className="rip r3"></span></div>
         </div>
         <div className="jars" id="jars"></div>
         <div className="scale"><span>LIGHT &amp; FLORAL</span><span>DARK &amp; BOLD</span></div>
@@ -65,7 +81,7 @@ export default async function Home() {
       
       <section className="sec film" id="film">
         <div className="stage4">
-          <video id="pour" src="/img/honey-pour.mp4" muted playsInline preload="auto" aria-label="Honey flowing slowly from a wooden dipper"></video>
+          <video id="pour" src="/img/honey-pour.mp4" muted playsInline preload="none" aria-label="Honey flowing slowly from a wooden dipper"></video>
           <div className="shade"></div>
           <div className="ftxt" id="ftxt">
             <p className="kick" style={{color:'#FFE7B8'}}><span>04</span><i style={{background:'#FFE7B866'}}></i><span>THE HARVEST</span></p>
@@ -124,9 +140,9 @@ export default async function Home() {
       <div className="bsh" id="bsh" aria-hidden="true"></div>
       <div className="drip" id="drip" aria-hidden="true"><img className="hang" src="/img/drop-amber.webp" alt="" /><img className="free" src="/img/drop-free-amber.webp" alt="" /></div>
       <div className="fly" id="fly" aria-hidden="true"><div className="bee" id="bee"><div className="vib">
-      <img className="w wr ghost" src="/img/wing-b.png" alt="" /><img className="w wr" src="/img/wing-b.png" alt="" />
-      <img className="body" src="/img/bee-body2.png" alt="" />
-      <img className="w wl ghost" src="/img/wing-a.png" alt="" /><img className="w wl" src="/img/wing-a.png" alt="" />
+      <img className="w wr ghost" src="/img/wing-b.webp" alt="" /><img className="w wr" src="/img/wing-b.webp" alt="" />
+      <img className="body" src="/img/bee-body2.webp" alt="" />
+      <img className="w wl ghost" src="/img/wing-a.webp" alt="" /><img className="w wl" src="/img/wing-a.webp" alt="" />
       </div></div></div>
       <Experience honeys={honeys} live={live} />
     </>
