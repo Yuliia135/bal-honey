@@ -229,3 +229,8 @@ header.scrolled .pill{background:transparent;border-color:transparent;box-shadow
 /* Smooth change of the active menu item */
 .pill a{transition:background .45s ease,box-shadow .45s ease,color .45s ease}
 .pill a::before{transition:opacity .45s ease}
+
+/* Menu slides away while scrolling down */
+header{transition:color .35s,background .35s,backdrop-filter .35s,transform .4s ease}
+header.hidden{transform:translateY(-110%)}
+@media (prefers-reduced-motion:reduce){header{transition:none}}

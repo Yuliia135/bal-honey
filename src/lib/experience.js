@@ -62,7 +62,15 @@ if(SCENES)document.documentElement.classList.add('scenes');
   if(cur!==shown){if(cur!==pending){pending=cur;clearTimeout(spyT);spyT=setTimeout(()=>{shown=pending;links.forEach(a=>{if(a.getAttribute('href')==='#'+shown)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})},450)}}
   else{pending=null;clearTimeout(spyT)}
   bar.classList.toggle('dark',dark);bar.classList.toggle('scrolled',scrollY>40)};
- addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick()}
+ /* hide the menu while scrolling down, bring it back when scrolling up or near the top */
+ let lastY=scrollY;
+ const hideOnScroll=()=>{const y=scrollY,dy=y-lastY;
+  if(y<80)bar.classList.remove('hidden');
+  else if(dy>6&&!bar.contains(document.activeElement))bar.classList.add('hidden');
+  else if(dy<-6)bar.classList.remove('hidden');
+  if(Math.abs(dy)>6||y<80)lastY=y};
+ bar.addEventListener('focusin',()=>bar.classList.remove('hidden'));
+ addEventListener('scroll',()=>{pick();hideOnScroll()},{passive:true});addEventListener('resize',pick);pick()}
 /* In-page links. Chapters inside the pinned story live at scroll positions, not at their own offsets. */
 const chapterOf={top:0,s2:1,honeys:2,film:3};
 document.addEventListener('click',e=>{
