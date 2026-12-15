@@ -196,7 +196,7 @@ footer.f{background:#2A1609;color:#FBF3E2;padding:150px 6vw 40px;margin-top:-1px
 .f input::placeholder{color:#FBF3E2b3}
 @media(hover:none){.f .combhint{display:none}}
 .f input{background:#1A0C04b3}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:5vw}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:5vw}
 .f h2{margin:0;font:400 clamp(40px,5vw,72px)/1 'Bodoni Moda',serif}
 .f form{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
 .f input{flex:1;min-width:220px;min-height:48px;border-radius:999px;border:1px solid #FBF3E255;background:none;color:#FBF3E2;padding:0 20px;font:16px Jost}
@@ -218,7 +218,6 @@ header.dark .pill{background:#2A160980;border-color:#FFF1D833;color:#FFF1D8}
 header.dark .pill a[aria-current=page]{color:#3B2210}
 header.dark .pill a:hover{background:#FFF1D822}
 header.dark .shop{background:#E9A92E;color:#3B2210}
-header.dark .lang{color:#FFF1D8}
 @media(max-width:900px){header{background:linear-gradient(180deg,#FBF3E2e6,#FBF3E200)}header.dark{background:linear-gradient(180deg,#1E1007e6,#1E100700)}}
 :focus-visible{outline:2px solid #E9A92E;outline-offset:3px;border-radius:6px}
 

@@ -25,11 +25,11 @@ export default async function Home() {
       <header id="top-bar">
           <a className="logo" href="#top" aria-label="Bal, back to the top">BAL</a>
           <nav className="pill" aria-label="Main"><a href="#honeys" aria-current="page">Our honey</a><a href="#s2">The hives</a><a href="#recipes">Recipes</a><a href="#foot">Contact</a></nav>
-          <div className="right"><span className="lang"><b>EN</b> / TR / UK</span><a className="shop" href="#tray">Shop honey</a></div>
+          <div className="right"><a className="shop" href="#tray">Shop honey</a></div>
         </header>
       <div className="story" id="story"><div className="stagebox" id="stagebox">
 <div className="prog" id="prog" aria-label="Chapter 1 of 7"><span className="n">01</span><span>/ 07</span><i className="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-<section className="hero" aria-label="Bal, Turkish honey">
+<section className="hero" id="top" aria-label="Bal, Turkish honey">
         <div className="veil" aria-hidden="true"></div><div className="fade" aria-hidden="true"></div>
         <div className="pollen" id="pollen" aria-hidden="true"></div>
       
@@ -132,7 +132,6 @@ export default async function Home() {
         <div className="fgrid">
           <div><h2>A letter each harvest.</h2><form id="nl"><label htmlFor="em" style={{position:'absolute',left:'-9999px'}}>Email</label><input id="em" type="email" placeholder="Your email" required /><button className="shop" type="submit" style={{background:'#E9A92E',color:'#3B2210',border:'0',font:'500 16px Jost',cursor:'pointer'}}>Subscribe</button></form><p id="nlmsg" style={{margin:'12px 0 0',fontWeight:'300'}}></p></div>
           <ul><li><a href="#honeys">Our honey</a></li><li><a href="#tray">Tasting trays</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#s2">The hives</a></li></ul>
-          <ul><li>Delivery</li><li>FAQ</li><li>Contact</li><li>Instagram</li></ul>
         </div>
         <p className="word" aria-hidden="true">Bal</p>
         <div className="small"><span>Bal · Raw Turkish honey</span><span className="combhint">Move over the comb to fill it with honey.</span><span>Portfolio concept by Yuliia Khalakhan. Shopify test store, no real orders.</span></div>
