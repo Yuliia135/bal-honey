@@ -61,7 +61,7 @@ if(SCENES)document.documentElement.classList.add('scenes');
   /* switch the highlighted item only after the reader has stayed in a section for a moment */
   if(cur!==shown){if(cur!==pending){pending=cur;clearTimeout(spyT);spyT=setTimeout(()=>{shown=pending;links.forEach(a=>{if(a.getAttribute('href')==='#'+shown)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})},450)}}
   else{pending=null;clearTimeout(spyT)}
-  bar.classList.toggle('dark',dark);bar.classList.toggle('scrolled',scrollY>innerHeight*.6)};
+  bar.classList.toggle('dark',dark);bar.classList.toggle('scrolled',scrollY>40)};
  addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick()}
 /* In-page links. Chapters inside the pinned story live at scroll positions, not at their own offsets. */
 const chapterOf={top:0,s2:1,honeys:2,film:3};
