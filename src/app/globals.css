@@ -211,7 +211,7 @@ footer.f{background:#2A1609;color:#FBF3E2;padding:150px 6vw 40px;margin-top:-1px
 /* ---------- Story mode: chapters 01-04 play as one pinned screen (desktop, motion allowed) ---------- */
 .story{position:relative}
 .stagebox>.prog{display:none}
-@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+@media (min-width:700px) and (prefers-reduced-motion:no-preference){
   .story{height:720vh;overflow-x:clip}
   .stagebox{position:sticky;top:0;height:100vh}
   .stagebox>.prog{display:flex;position:absolute;z-index:6;left:48px;top:30%;transition:opacity .4s}
@@ -248,3 +248,15 @@ header.dark .shop{background:#E9A92E;color:#3B2210}
 header.dark .lang{color:#FFF1D8}
 @media(max-width:900px){header{background:linear-gradient(180deg,#FBF3E2e6,#FBF3E200)}header.dark{background:linear-gradient(180deg,#1E1007e6,#1E100700)}}
 :focus-visible{outline:2px solid #E9A92E;outline-offset:3px;border-radius:6px}
+
+/* Story mode on narrower screens (tablets, small windows): keep the two-column scenes and fit them on one screen */
+@media (min-width:700px) and (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .stagebox>.prog{display:none}
+  .story .s2,.story .ramp{padding-left:5vw;padding-right:5vw}
+  .story .two{grid-template-columns:1fr 1fr;gap:4vw}
+  .story .two h2,.story .s2 h2,.story .ramp h2{font-size:clamp(28px,4.6vw,40px)}
+  .story .jars{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:0;gap:1.6vw;padding:0}
+  .story .jar .jarpic{height:12vh}
+  .story .jar b{font-size:13px}.story .jar small{font-size:10px}
+  .story .ramp .bigjar{width:min(100%,30vh)}
+}
