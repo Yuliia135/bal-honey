@@ -76,7 +76,7 @@ if(SCENES)document.documentElement.classList.add('scenes');
 
 
 /* Keep the menu visible and mark where the reader is. */
-{const bar=document.getElementById('top-bar'),links=[...bar.querySelectorAll('.pill a')];
+{const bar=document.getElementById('top-bar'),links=[...bar.querySelectorAll('.pill a')];let shown='honeys',pending=null,spyT=0;
  const pick=()=>{let cur='honeys',dark=false;const mid=innerHeight*.45;
   const at=id=>{const r=document.getElementById(id).getBoundingClientRect();return r.top<=mid&&r.bottom>mid};
   if(SCENES&&scrollY<story.offsetTop+story.offsetHeight-innerHeight*.5){const P=(scrollY-story.offsetTop)/innerHeight;
@@ -84,7 +84,9 @@ if(SCENES)document.documentElement.classList.add('scenes');
   else{if(at('s2'))cur='s2';if(at('recipes'))cur='recipes';if(at('foot'))cur='foot';
    const top=r=>document.getElementById(r).getBoundingClientRect();
    const fr=top('film'),fo=top('foot');dark=(fr.top<60&&fr.bottom>160)||fo.top<-170}
-  links.forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  /* switch the highlighted item only after the reader has stayed in a section for a moment */
+  if(cur!==shown){if(cur!==pending){pending=cur;clearTimeout(spyT);spyT=setTimeout(()=>{shown=pending;links.forEach(a=>{if(a.getAttribute('href')==='#'+shown)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})},450)}}
+  else{pending=null;clearTimeout(spyT)}
   bar.classList.toggle('dark',dark);bar.classList.toggle('scrolled',scrollY>innerHeight*.6)};
  addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick()}
 /* In-page links. Chapters inside the pinned story live at scroll positions, not at their own offsets. */

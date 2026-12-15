@@ -228,3 +228,7 @@ header{transition:color .35s,background .35s,backdrop-filter .35s}
 header.scrolled{background:#FBF3E2d9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 header.scrolled.dark{background:#1E1007cc}
 header.scrolled .pill{background:transparent;border-color:transparent;box-shadow:none}
+
+/* Smooth change of the active menu item */
+.pill a{transition:background .45s ease,box-shadow .45s ease,color .45s ease}
+.pill a::before{transition:opacity .45s ease}
