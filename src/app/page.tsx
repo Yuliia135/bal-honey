@@ -49,7 +49,7 @@ export default async function Home() {
       
         <div className="chap"><span>01</span><i></i><span>THE BEE</span></div>
         <div className="scroll"><span>SCROLL</span><i></i></div>
-        <div className="media"><button type="button" id="play" aria-pressed="true">Pause</button><button type="button" id="snd" aria-pressed="false">Sound off</button></div>
+        <div className="media"><button type="button" id="play" aria-pressed="true">Pause</button></div>
       </section>
       
       

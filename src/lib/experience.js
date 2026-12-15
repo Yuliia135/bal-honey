@@ -33,35 +33,9 @@ document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();d
 
 const p=document.getElementById('pollen');
 p.innerHTML=Array.from({length:34},(_,i)=>{const s=2+(i%4),x=(i*37)%100,d=9+(i%7)*2,dl=-(i*1.3)%14,dx=((i%5)-2)*20;return `<i style="left:${x}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${dl}s;--dx:${dx}px"></i>`}).join('');
-const hero=document.querySelector('.hero'),play=document.getElementById('play'),snd=document.getElementById('snd');
+const hero=document.querySelector('.hero'),play=document.getElementById('play');
 play.addEventListener('click',()=>{const on=play.getAttribute('aria-pressed')==='true';play.setAttribute('aria-pressed',String(!on));play.textContent=on?'Play':'Pause';hero.querySelectorAll('*').forEach(e=>e.style.animationPlayState=on?'paused':'running');document.body.classList.toggle('paused',on)});
-/* Sound: a soft generated ambience (warm drone + quiet garden air) and a bee buzz that follows the bee's flight. No audio files. */
-let AC=null,master=null,buzzG=null,buzzTarget=0;
-const buildSound=()=>{
- AC=new (window.AudioContext||window.webkitAudioContext)();
- master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
- const comp=AC.createDynamicsCompressor();comp.connect(master);
- /* drone: three soft triangles in a warm chord, slowly breathing */
- const pad=AC.createGain();pad.gain.value=.05;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;pad.connect(lp);lp.connect(comp);
- [[110,0],[164.8,3],[220,-4],[329.6,2]].forEach(([f,det],i)=>{const o=AC.createOscillator();o.type='triangle';o.frequency.value=f;o.detune.value=det;
-  const g=AC.createGain();g.gain.value=i===3?.25:.6;const l=AC.createOscillator();l.frequency.value=.05+i*.031;const lg=AC.createGain();lg.gain.value=.25;l.connect(lg);lg.connect(g.gain);
-  o.connect(g);g.connect(pad);o.start();l.start()});
- /* air: filtered noise, like wind in the grass */
- const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);let last=0;
- for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}
- const air=AC.createBufferSource();air.buffer=buf;air.loop=true;const af=AC.createBiquadFilter();af.type='bandpass';af.frequency.value=900;af.Q.value=.6;
- const ag=AC.createGain();ag.gain.value=.05;air.connect(af);af.connect(ag);ag.connect(comp);air.start();
- /* bee buzz: sawtooth with wobble through a narrow filter */
- const b=AC.createOscillator();b.type='sawtooth';b.frequency.value=210;const wob=AC.createOscillator();wob.frequency.value=7;const wg=AC.createGain();wg.gain.value=9;wob.connect(wg);wg.connect(b.frequency);
- const bf=AC.createBiquadFilter();bf.type='bandpass';bf.frequency.value=420;bf.Q.value=3.5;buzzG=AC.createGain();buzzG.gain.value=0;
- b.connect(bf);bf.connect(buzzG);buzzG.connect(comp);b.start();wob.start();
-};
-const setBuzz=v=>{buzzTarget=v;if(buzzG&&AC)buzzG.gain.setTargetAtTime(v*.06,AC.currentTime,.12)};
-window.__balBuzz=setBuzz;
-snd.addEventListener('click',async()=>{const on=snd.getAttribute('aria-pressed')==='true';
- if(!on){if(!AC)buildSound();if(AC.state==='suspended')await AC.resume();master.gain.setTargetAtTime(.9,AC.currentTime,.6);setBuzz(buzzTarget)}
- else if(AC){master.gain.setTargetAtTime(0,AC.currentTime,.25)}
- snd.setAttribute('aria-pressed',String(!on));snd.textContent=on?'Sound off':'Sound on'});
+const setBuzz=()=>{};
 
 
 const fly=document.getElementById('fly'),stage=document.querySelector('.stage'),land=document.getElementById('landing'),s2=document.getElementById('s2');
