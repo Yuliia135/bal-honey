@@ -66,8 +66,7 @@ snd.addEventListener('click',async()=>{const on=snd.getAttribute('aria-pressed')
 
 const fly=document.getElementById('fly'),stage=document.querySelector('.stage'),land=document.getElementById('landing'),s2=document.getElementById('s2');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCENES=matchMedia('(min-width:700px) and (prefers-reduced-motion:no-preference)').matches;
-matchMedia('(min-width:700px) and (prefers-reduced-motion:no-preference)').addEventListener('change',()=>location.reload());
+const SCENES=false; /* pinned one-screen story is switched off: the page scrolls normally */
 const story=document.getElementById('story');
 /* Timeline in screen-heights of scrolling: every chapter holds for HOLD, then the next one slides over it during TR. */
 const HOLD=.4,TR=1,T_FILM=3*(HOLD+TR),FILM_LEN=2;
@@ -84,9 +83,9 @@ if(SCENES)document.documentElement.classList.add('scenes');
    const ch=P<HOLD+TR*.5?0:P<2*(HOLD+TR)-TR*.5?1:P<3*(HOLD+TR)-TR*.5?2:3;cur=ch===1?'s2':'honeys';dark=ch===3}
   else{if(at('s2'))cur='s2';if(at('recipes'))cur='recipes';if(at('foot'))cur='foot';
    const top=r=>document.getElementById(r).getBoundingClientRect();
-   const fr=top('film'),fo=top('foot');dark=(fr.top<60&&fr.bottom>60)||fo.top<-170}
+   const fr=top('film'),fo=top('foot');dark=(fr.top<60&&fr.bottom>160)||fo.top<-170}
   links.forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  bar.classList.toggle('dark',dark)};
+  bar.classList.toggle('dark',dark);bar.classList.toggle('scrolled',scrollY>innerHeight*.6)};
  addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick()}
 /* In-page links. Chapters inside the pinned story live at scroll positions, not at their own offsets. */
 const chapterOf={top:0,s2:1,honeys:2,film:3};
