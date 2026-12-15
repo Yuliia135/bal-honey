@@ -28,7 +28,6 @@ export default async function Home() {
           <div className="right"><a className="shop" href="#tray">Shop honey</a></div>
         </header>
       <div className="story" id="story"><div className="stagebox" id="stagebox">
-<div className="prog" id="prog" aria-label="Chapter 1 of 7"><span className="n">01</span><span>/ 07</span><i className="on"></i><i></i><i></i><i></i><i></i><i></i></div>
 <section className="hero" id="top" aria-label="Bal, Turkish honey">
         <div className="veil" aria-hidden="true"></div><div className="fade" aria-hidden="true"></div>
         <div className="pollen" id="pollen" aria-hidden="true"></div>

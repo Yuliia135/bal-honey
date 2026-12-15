@@ -209,8 +209,6 @@ footer.f{background:#2A1609;color:#FBF3E2;padding:150px 6vw 40px;margin-top:-1px
 .demonote b{font-weight:500;color:#F4C35A}
 
 .story{position:relative}
-.stagebox>.prog{position:absolute;left:48px;top:30vh;z-index:6}
-@media(max-width:900px){.stagebox>.prog{display:none}}
 a.logo{color:inherit;text-decoration:none}
 footer.f ul a{color:inherit;text-decoration:none}footer.f ul a:hover{color:#F4C35A}
 header.dark{color:#FFF1D8}
